@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JENDELA KESOS - Kementerian Sosial RI</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2pdf.js via CDN for direct PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#071625',
+                            900: '#0A1F33',
+                            800: '#143B5E',
+                            700: '#1E5280',
+                            100: '#E6EEF5',
+                            50: '#F2F6FA',
+                        },
+                        gold: {
+                            600: '#B08D26',
+                            500: '#D4AF37',
+                            400: '#E5C65C',
+                            100: '#FBF4DE',
+                            50: '#FDF9EE',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F3F6F9;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Executive Navy Header Gradient */
+        .exec-header {
+            background: linear-gradient(135deg, #0A1F33 0%, #143B5E 100%);
+        }
+        /* WhatsApp Realistic Chat Background & Bubble */
+        .wa-bg {
+            background-color: #E5DDD5;
+            background-image: radial-gradient(#D4C9BF 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .wa-bubble {
+            background-color: #E7FFDB;
+            border-radius: 0.75rem;
+            border-top-right-radius: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+        }
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Official A4 Sheet Styling */
+        .a4-sheet {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 210mm;
+            margin: 0 auto;
+            color: #0F172A;
+            box-shadow: 0 8px 30px rgba(10, 31, 51, 0.12);
+        }
+        /* Official Serif Kop Surat Style */
+        .kop-surat {
+            font-family: "Times New Roman", Times, Georgia, serif;
+            color: #000000;
+        }
+        .kop-divider {
+            border-top: 2.5px solid #000000;
+            border-bottom: 1px solid #000000;
+            height: 2px;
+            margin-top: 10px;
+        }
+        /* Modal animation */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Clean Print Media Rules */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #pdfPrintArea, #pdfPrintArea * {
+                visibility: visible;
+            }
+            #pdfPrintArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 10mm !important;
+                box-shadow: none !important;
+                background: #FFFFFF !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Executive Header -->
+    <header class="exec-header text-white shadow-lg border-b-2 border-gold-500/70 sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Identitas Aplikasi -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-navy-800/80 border border-gold-500/50 flex items-center justify-center shrink-0 shadow-inner">
+                        <i data-lucide="landmark" class="w-5 h-5 text-gold-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+                                JENDELA KESOS
+                            </h1>
+                            <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/40">
+                                KEMENSOS RI
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Sekretariat Jenderal &mdash; Kementerian Sosial RI
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tanggal & Tombol Aksi -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-slate-100">
+                        <i data-lucide="calendar" class="w-4 h-4 text-gold-400"></i>
+                        <span id="headerDateLabel">Sabtu, 19 Desember 2026</span>
+                    </div>
+
+                    <button type="button" onclick="openWaImportModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/45 border border-emerald-400/50 text-xs sm:text-sm font-semibold text-emerald-100 transition cursor-pointer">
+                        <i data-lucide="message-circle-plus" class="w-4 h-4 text-emerald-300"></i>
+                        <span>Import via WA</span>
+                    </button>
+
+                    <button type="button" onclick="openAgendaModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-xs sm:text-sm font-bold text-navy-950 shadow-sm transition cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Tambah Agenda</span>
+                    </button>
+
+                    <button type="button" onclick="exportToPDF()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-semibold text-white transition cursor-pointer">
+                        <i data-lucide="file-down" class="w-4 h-4 text-gold-400"></i>
+                        <span>Export PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 4 Kartu Ringkasan Statistik (KPI) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print" aria-label="Ringkasan Agenda">
+            <!-- Total Agenda -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">Total Agenda</p>
+                    <p id="statTotal" class="text-3xl font-extrabold text-navy-900 mt-1.5 leading-none">0</p>
+                    <p class="text-xs text-slate-400 mt-2">Desember 2026</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-navy-50 border border-navy-100 flex items-center justify-center shrink-0">
+                    <i data-lucide="layers" class="w-5 h-5 text-navy-800"></i>
+                </div>
+            </div>
+
+            <!-- Hari Ini -->
+            <div class="bg-gradient-to-br from-white to-sky-50/70 rounded-2xl border border-sky-100 shadow-sm p-4 sm:p-5 flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">Hari Ini</p>
+                    <p id="statToday" class="text-3xl font-extrabold text-navy-900 mt-1.5 leading-none">0</p>
+                    <p class="text-xs font-semibold text-sky-700 mt-2">19 Des 2026</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-sky-100/80 flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-5 h-5 text-sky-600"></i>
+                </div>
+            </div>
+
+            <!-- Prioritas VVIP -->
+            <div class="bg-gradient-to-br from-white to-gold-50 rounded-2xl border border-gold-400/30 shadow-sm p-4 sm:p-5 flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gold-600">Prioritas VVIP</p>
+                    <p id="statVvip" class="text-3xl font-extrabold text-navy-900 mt-1.5 leading-none">0</p>
+                    <p class="text-xs font-medium text-gold-600 mt-2">Atensi Pimpinan</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-gold-100 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-gold-600"></i>
+                </div>
+            </div>
+
+            <!-- Menunggu -->
+            <div class="bg-gradient-to-br from-white to-amber-50/60 rounded-2xl border border-amber-200/60 shadow-sm p-4 sm:p-5 flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">Menunggu</p>
+                    <p id="statPending" class="text-3xl font-extrabold text-amber-600 mt-1.5 leading-none">0</p>
+                    <p class="text-xs text-slate-400 mt-2">Konfirmasi Protokol</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-amber-100/80 flex items-center justify-center shrink-0">
+                    <i data-lucide="hourglass" class="w-5 h-5 text-amber-600"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigasi Tab & Area Panel -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <!-- Tab Bar -->
+            <div class="p-2.5 sm:p-3 border-b border-slate-100 bg-white no-print">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist">
+                    <button type="button" data-tab="agenda" onclick="switchTab('agenda')" role="tab" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-navy-900 text-white shadow-sm">
+                        <i data-lucide="list-checks" class="w-4 h-4"></i>
+                        <span>Daftar Agenda</span>
+                    </button>
+
+                    <button type="button" data-tab="kalender" onclick="switchTab('kalender')" role="tab" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        <span>Kalender Kerja</span>
+                    </button>
+
+                    <button type="button" data-tab="wa" onclick="switchTab('wa')" role="tab" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+                        <i data-lucide="message-square-text" class="w-4 h-4"></i>
+                        <span>Preview WhatsApp</span>
+                    </button>
+
+                    <button type="button" data-tab="dokumen" onclick="switchTab('dokumen')" role="tab" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>Dokumen Resmi A4</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 1: Daftar Agenda -->
+            <div id="panel-agenda" class="tab-panel p-4 sm:p-6 space-y-5">
+                <!-- Filter & Pencarian -->
+                <div class="flex flex-col md:flex-row md:items-center gap-3">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="searchInput" type="text" oninput="renderAgendaList()" placeholder="Cari judul agenda, lokasi, atau PIC..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-navy-700 focus:ring-2 focus:ring-navy-100 outline-none text-sm transition">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filterPriority" onchange="renderAgendaList()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 outline-none focus:border-navy-700">
+                            <option value="all">Semua Prioritas</option>
+                            <option value="VVIP">Prioritas VVIP</option>
+                            <option value="Reguler">Reguler</option>
+                        </select>
+                        <select id="filterStatus" onchange="renderAgendaList()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 outline-none focus:border-navy-700">
+                            <option value="all">Semua Status</option>
+                            <option value="Terkonfirmasi">Terkonfirmasi</option>
+                            <option value="Menunggu">Menunggu</option>
+                        </select>
+                        <button type="button" onclick="resetDemoData()" title="Kembalikan 5 data contoh" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Reset Contoh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notice Data Contoh -->
+                <div class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-navy-50/70 border border-navy-100 text-xs text-navy-800">
+                    <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-navy-700"></i>
+                    <span>Data agenda di bawah ini adalah <strong>data contoh sementara</strong> untuk uji coba tampilan lokal agar angka KPI selaras dengan referensi. Gunakan file asli dari atasan untuk data kerja sebenarnya.</span>
+                </div>
+
+                <!-- List Agenda Container -->
+                <div id="agendaListContainer" class="space-y-3"></div>
+            </div>
+
+            <!-- PANEL 2: Kalender Kerja -->
+            <div id="panel-kalender" class="tab-panel hidden p-4 sm:p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-navy-900">Desember 2026</h2>
+                        <p class="text-xs text-slate-500">Klik tanggal untuk melihat rincian agenda pada hari tersebut.</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-slate-600">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span> Ada VVIP</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-navy-700"></span> Reguler</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Hari Ini (19 Des)</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <div class="min-w-[520px]">
+                        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <div class="py-1">Sen</div>
+                            <div class="py-1">Sel</div>
+                            <div class="py-1">Rab</div>
+                            <div class="py-1">Kam</div>
+                            <div class="py-1">Jum</div>
+                            <div class="py-1 text-sky-700">Sab</div>
+                            <div class="py-1 text-rose-600">Min</div>
+                        </div>
+                        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 id="calendarDetailTitle" class="text-sm font-bold text-navy-900">Agenda Sabtu, 19 Desember 2026</h3>
+                        <button type="button" onclick="openAgendaModal(null, selectedCalendarDate)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600 cursor-pointer">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            Tambah di tanggal ini
+                        </button>
+                    </div>
+                    <div id="calendarDetailList" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: Preview WhatsApp -->
+            <div id="panel-wa" class="tab-panel hidden p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="waScopeSelect" class="text-xs font-semibold text-slate-600">Cakupan Pesan:</label>
+                        <select id="waScopeSelect" onchange="renderWhatsAppPreview()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 outline-none focus:border-navy-700">
+                            <option value="today">Khusus Hari Ini (19 Des 2026)</option>
+                            <option value="all">Semua Agenda Desember 2026</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="copyWaText()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Teks WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Simulasi Tampilan Chat WhatsApp -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm max-w-2xl mx-auto">
+                    <div class="bg-[#075E54] text-white px-4 py-3 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                            <i data-lucide="landmark" class="w-4 h-4 text-gold-400"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold leading-tight truncate">Grup Koordinasi Protokol (Preview)</p>
+                            <p class="text-[11px] text-emerald-100 truncate">Format otomatis siap kirim</p>
+                        </div>
+                    </div>
+                    <div class="wa-bg p-4 sm:p-6 min-h-[260px]">
+                        <div class="wa-bubble max-w-lg ml-auto px-4 py-3 text-slate-800 text-sm leading-relaxed">
+                            <div id="waBubbleContent" class="whitespace-pre-wrap break-words"></div>
+                            <div class="flex items-center justify-end gap-1 mt-2 text-[10px] text-slate-500">
+                                <span id="waTimestamp">08:00</span>
+                                <i data-lucide="check-check" class="w-3.5 h-3.5 text-sky-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: Dokumen Resmi A4 -->
+            <div id="panel-dokumen" class="tab-panel hidden p-4 sm:p-6 bg-slate-100/80 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 max-w-[210mm] mx-auto no-print">
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        Pratinjau ukuran <strong>A4 Portrait</strong> siap cetak atau ekspor PDF.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>Cetak</span>
+                        </button>
+                        <button type="button" onclick="exportToPDF()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-xs sm:text-sm font-semibold text-white transition cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4 text-gold-400"></i>
+                            <span>Unduh PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Cetak / PDF -->
+                <div id="pdfPrintArea" class="a4-sheet p-6 sm:p-10 md:p-12 rounded-sm">
+                    <!-- Kop Surat -->
+                    <div class="kop-surat text-center">
+                        <p class="text-sm sm:text-base font-bold tracking-wide uppercase">Kementerian Sosial Republik Indonesia</p>
+                        <p class="text-lg sm:text-xl font-bold tracking-wider uppercase mt-0.5">Sekretariat Jenderal</p>
+                        <p class="text-xs mt-1 text-slate-700">JENDELA KESOS &mdash; Sistem Rekapitulasi Agenda Pimpinan (Contoh Format Pratinjau)</p>
+                        <div class="kop-divider"></div>
+                    </div>
+
+                    <!-- Judul Dokumen -->
+                    <div class="text-center my-6">
+                        <h2 class="text-sm sm:text-base font-bold uppercase tracking-wide underline decoration-1 underline-offset-4">
+                            Daftar Agenda Kegiatan Pimpinan
+                        </h2>
+                        <p class="text-xs text-slate-600 mt-1">Periode: Desember 2026 &nbsp;|&nbsp; Tanggal Cetak: Sabtu, 19 Desember 2026</p>
+                    </div>
+
+                    <!-- Ringkasan Singkat -->
+                    <div id="docSummaryBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5 text-center text-xs"></div>
+
+                    <!-- Tabel Agenda -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-800 text-xs">
+                            <thead>
+                                <tr class="bg-navy-900 text-white">
+                                    <th class="border border-slate-800 px-2.5 py-2 text-center w-8">No</th>
+                                    <th class="border border-slate-800 px-2.5 py-2 text-left w-28">Hari / Tanggal</th>
+                                    <th class="border border-slate-800 px-2.5 py-2 text-center w-24">Waktu</th>
+                                    <th class="border border-slate-800 px-2.5 py-2 text-left">Agenda &amp; Catatan</th>
+                                    <th class="border border-slate-800 px-2.5 py-2 text-left w-32">Lokasi / PIC</th>
+                                    <th class="border border-slate-800 px-2.5 py-2 text-center w-24">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="docTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Catatan Kaki & Area Tanda Tangan -->
+                    <div class="mt-8 flex flex-col sm:flex-row sm:justify-between gap-6 text-xs">
+                        <div class="max-w-xs text-slate-600 italic">
+                            <p>* Dokumen ini berisi data contoh hasil uji coba lokal untuk keperluan pratinjau tampilan JENDELA KESOS.</p>
+                        </div>
+                        <div class="sm:text-center w-56 sm:ml-auto">
+                            <p>Jakarta, 19 Desember 2026</p>
+                            <p class="mt-1 font-semibold">Bagian Protokol &amp; Tata Usaha</p>
+                            <div class="h-14"></div>
+                            <p class="font-bold underline">( Pejabat Penanggung Jawab )</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL 1: Tambah / Edit Agenda -->
+    <div id="agendaModal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print" onclick="handleBackdropClick(event, 'agendaModal')">
+        <div class="modal-animate bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 exec-header text-white rounded-t-2xl">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="calendar-plus" class="w-5 h-5 text-gold-400"></i>
+                    <h3 id="agendaModalTitle" class="text-base font-bold">Tambah Agenda Baru</h3>
+                </div>
+                <button type="button" onclick="closeModal('agendaModal')" class="p-1.5 rounded-lg hover:bg-white/15 transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form id="agendaForm" onsubmit="saveAgenda(event)" class="p-5 space-y-4">
+                <input type="hidden" id="formId">
+
+                <div>
+                    <label for="formTitle" class="block text-xs font-semibold text-slate-700 mb-1">Judul Agenda *</label>
+                    <input id="formTitle" type="text" required placeholder="Contoh: Rapat Koordinasi Akhir Tahun" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="formDate" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
+                        <input id="formDate" type="date" required value="2026-12-19" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100">
+                    </div>
+                    <div>
+                        <label for="formStart" class="block text-xs font-semibold text-slate-700 mb-1">Mulai *</label>
+                        <input id="formStart" type="time" required value="09:00" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100">
+                    </div>
+                    <div>
+                        <label for="formEnd" class="block text-xs font-semibold text-slate-700 mb-1">Selesai *</label>
+                        <input id="formEnd" type="time" required value="11:00" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="formLocation" class="block text-xs font-semibold text-slate-700 mb-1">Lokasi *</label>
+                        <input id="formLocation" type="text" required placeholder="Contoh: Ruang Rapat Utama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100">
+                    </div>
+                    <div>
+                        <label for="formPic" class="block text-xs font-semibold text-slate-700 mb-1">PIC / Unit</label>
+                        <input id="formPic" type="text" placeholder="Contoh: Sekretariat Jenderal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="formPriority" class="block text-xs font-semibold text-slate-700 mb-1">Prioritas</label>
+                        <select id="formPriority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-navy-700">
+                            <option value="VVIP">VVIP (Atensi Pimpinan)</option>
+                            <option value="Reguler">Reguler</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="formStatus" class="block text-xs font-semibold text-slate-700 mb-1">Status Protokol</label>
+                        <select id="formStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-navy-700">
+                            <option value="Terkonfirmasi">Terkonfirmasi</option>
+                            <option value="Menunggu">Menunggu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="formNotes" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan</label>
+                    <textarea id="formNotes" rows="2" placeholder="Keterangan dresscode, materi rapat, atau catatan protokol..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100 resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('agendaModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-sm font-bold text-white shadow-sm cursor-pointer">
+                        Simpan Agenda
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Import via WhatsApp -->
+    <div id="waImportModal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print" onclick="handleBackdropClick(event, 'waImportModal')">
+        <div class="modal-animate bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-5 py-4 bg-emerald-800 text-white rounded-t-2xl">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="message-circle-plus" class="w-5 h-5 text-emerald-300"></i>
+                    <h3 class="text-base font-bold">Import Agenda via Pesan WA</h3>
+                </div>
+                <button type="button" onclick="closeModal('waImportModal')" class="p-1.5 rounded-lg hover:bg-white/15 transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Tempel pesan WhatsApp di bawah ini. Pisahkan antar agenda dengan satu baris kosong. Kamu juga bisa klik tombol <strong>Isi Contoh Format</strong> untuk mencoba langsung.
+                </p>
+
+                <div class="flex justify-end">
+                    <button type="button" onclick="fillWaImportSample()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Isi Contoh Format
+                    </button>
+                </div>
+
+                <textarea id="waImportInput" rows="7" placeholder="Judul: Rapat Evaluasi Program&#10;Tanggal: 2026-12-22&#10;Waktu: 09:30 - 11:00&#10;Lokasi: Ruang Rapat Lt. 2&#10;PIC: Biro Perencanaan&#10;Prioritas: VVIP&#10;Status: Menunggu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"></textarea>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('waImportModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="button" onclick="processWaImport()" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-sm font-bold text-white shadow-sm cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Proses &amp; Tambahkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 no-print">
+        <div id="toastInner" class="flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-navy-900 border border-gold-500/40">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+            <span id="toastMessage">Berhasil</span>
+        </div>
+    </div>
+
+    <!-- Script Logika Aplikasi -->
+    <script>
+        const STORAGE_KEY = 'jendela_kesos_agendas_v1';
+        const REF_DATE = '2026-12-19'; // Mengikuti tanggal pada tampilan referensi
+        const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const MONTHS_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        // 5 data contoh sementara (4 VVIP, 3 Hari Ini 19 Des 2026, 1 Menunggu)
+        const DEFAULT_AGENDAS = [
+            {
+                id: 'ag-1',
+                title: '[Contoh] Rapat Koordinasi Nasional Penyaluran Bantuan',
+                date: '2026-12-19',
+                start: '09:00',
+                end: '11:00',
+                location: 'Ruang Rapat Utama Lt. 2',
+                pic: 'Sekretariat Jenderal',
+                priority: 'VVIP',
+                status: 'Terkonfirmasi',
+                notes: 'Paparan progres akhir tahun bersama unit teknis terkait.'
+            },
+            {
+                id: 'ag-2',
+                title: '[Contoh] Audiensi Pimpinan dengan Perwakilan Daerah',
+                date: '2026-12-19',
+                start: '13:30',
+                end: '15:00',
+                location: 'Ruang Kerja Pimpinan',
+                pic: 'Biro Hubungan Masyarakat',
+                priority: 'VVIP',
+                status: 'Terkonfirmasi',
+                notes: 'Koordinasi sinergi layanan sosial tingkat daerah.'
+            },
+            {
+                id: 'ag-3',
+                title: '[Contoh] Peninjauan Kesiapan Logistik Tanggap Bencana',
+                date: '2026-12-19',
+                start: '16:00',
+                end: '17:30',
+                location: 'Gudang Logistik Pusat',
+                pic: 'Tim Protokol & Logistik',
+                priority: 'Reguler',
+                status: 'Menunggu',
+                notes: 'Menunggu konfirmasi jadwal akhir dari bagian protokol.'
+            },
+            {
+                id: 'ag-4',
+                title: '[Contoh] Evaluasi Program Kerja Triwulan IV',
+                date: '2026-12-21',
+                start: '10:00',
+                end: '12:00',
+                location: 'Auditorium Utama',
+                pic: 'Biro Perencanaan',
+                priority: 'VVIP',
+                status: 'Terkonfirmasi',
+                notes: 'Hadir seluruh kepala biro dan pejabat pendamping.'
+            },
+            {
+                id: 'ag-5',
+                title: '[Contoh] Pengarahan Kesiapsiagaan Akhir Tahun',
+                date: '2026-12-23',
+                start: '14:00',
+                end: '15:30',
+                location: 'Ruang Serbaguna Gedung A',
+                pic: 'Sekretariat Jenderal',
+                priority: 'VVIP',
+                status: 'Terkonfirmasi',
+                notes: 'Dresscode batik lengan panjang.'
+            }
+        ];
+
+        let agendas = loadAgendas();
+        let activeTab = 'agenda';
+        let selectedCalendarDate = REF_DATE;
+        let currentWaText = '';
+        let toastTimer = null;
+
+        function loadAgendas() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('localStorage tidak tersedia:', e);
+            }
+            return DEFAULT_AGENDAS.map(item => ({ ...item }));
+        }
+
+        function persistAgendas() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(agendas));
+            } catch (e) {
+                console.warn('Gagal menyimpan ke localStorage:', e);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function parseLocalDate(isoDate) {
+            const [y, m, d] = (isoDate || REF_DATE).split('-').map(Number);
+            return new Date(y, (m || 1) - 1, d || 1);
+        }
+
+        function formatDateFull(isoDate) {
+            const dt = parseLocalDate(isoDate);
+            return `${DAYS_ID[dt.getDay()]}, ${dt.getDate()} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`;
+        }
+
+        function formatDateShort(isoDate) {
+            const dt = parseLocalDate(isoDate);
+            return `${DAYS_ID[dt.getDay()]}, ${dt.getDate()} ${MONTHS_SHORT_ID[dt.getMonth()]}`;
+        }
+
+        function getSortedAgendas() {
+            return [...agendas].sort((a, b) => {
+                if (a.date !== b.date) return a.date.localeCompare(b.date);
+                return (a.start || '').localeCompare(b.start || '');
+            });
+        }
+
+        // Update 4 KPI Cards
+        function updateStats() {
+            const decItems = agendas.filter(a => (a.date || '').startsWith('2026-12'));
+            const todayItems = agendas.filter(a => a.date === REF_DATE);
+            const vvipItems = decItems.filter(a => a.priority === 'VVIP');
+            const pendingItems = decItems.filter(a => a.status === 'Menunggu');
+
+            document.getElementById('statTotal').textContent = decItems.length;
+            document.getElementById('statToday').textContent = todayItems.length;
+            document.getElementById('statVvip').textContent = vvipItems.length;
+            document.getElementById('statPending').textContent = pendingItems.length;
+        }
+
+        // Switch Navigation Tabs
+        function switchTab(tabName) {
+            activeTab = tabName;
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+            });
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                btn.className = isActive
+                    ? 'tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-navy-900 text-white shadow-sm'
+                    : 'tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900';
+            });
+
+            lucide.createIcons();
+        }
+
+        // Render Daftar Agenda
+        function renderAgendaList() {
+            const container = document.getElementById('agendaListContainer');
+            const keyword = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+            const prio = document.getElementById('filterPriority').value;
+            const status = document.getElementById('filterStatus').value;
+
+            const filtered = getSortedAgendas().filter(item => {
+                const matchKeyword = !keyword || [item.title, item.location, item.pic, item.notes]
+                    .some(field => (field || '').toLowerCase().includes(keyword));
+                const matchPrio = prio === 'all' || item.priority === prio;
+                const matchStatus = status === 'all' || item.status === status;
+                return matchKeyword && matchPrio && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4 border border-dashed border-slate-300 rounded-2xl bg-slate-50/50">
+                        <i data-lucide="calendar-x" class="w-10 h-10 text-slate-300 mx-auto mb-2.5"></i>
+                        <p class="text-sm font-semibold text-slate-600">Tidak ada agenda yang cocok</p>
+                        <p class="text-xs text-slate-400 mt-1">Ubah filter pencarian atau tambahkan agenda baru.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isToday = item.date === REF_DATE;
+                const isVvip = item.priority === 'VVIP';
+                const isPending = item.status === 'Menunggu';
+
+                return `
+                    <article class="group rounded-2xl border ${isVvip ? 'border-gold-400/40 bg-gradient-to-r from-white to-gold-50/35' : 'border-slate-200 bg-white'} p-4 sm:p-5 hover:shadow-md transition">
+                        <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                            <!-- Blok Waktu -->
+                            <div class="sm:w-36 shrink-0 rounded-xl px-3 py-2.5 ${isToday ? 'bg-sky-50 border border-sky-200/80' : 'bg-slate-50 border border-slate-200/80'}">
+                                <p class="text-[11px] font-bold uppercase tracking-wide ${isToday ? 'text-sky-700' : 'text-slate-500'}">
+                                    ${isToday ? 'Hari Ini' : escapeHtml(formatDateShort(item.date))}
+                                </p>
+                                <p class="text-sm font-extrabold text-navy-900 mt-0.5">
+                                    ${escapeHtml(item.start)} &ndash; ${escapeHtml(item.end)}
+                                </p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">WIB</p>
+                            </div>
+
+                            <!-- Detail Agenda -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isVvip ? 'bg-gold-100 text-gold-600 border border-gold-400/50' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+                                        ${escapeHtml(item.priority)}
+                                    </span>
+                                    <button type="button" onclick="toggleAgendaStatus('${escapeHtml(item.id)}')" title="Klik untuk ubah status" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider cursor-pointer transition ${isPending ? 'bg-amber-100 text-amber-700 border border-amber-300 hover:bg-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'}">
+                                        ${escapeHtml(item.status)}
+                                    </button>
+                                </div>
+
+                                <h3 class="text-sm sm:text-base font-bold text-navy-900 leading-snug">
+                                    ${escapeHtml(item.title)}
+                                </h3>
+
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 text-xs text-slate-600">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        ${escapeHtml(item.location)}
+                                    </span>
+                                    ${item.pic ? `
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i>
+                                            ${escapeHtml(item.pic)}
+                                        </span>
+                                    ` : ''}
+                                </div>
+
+                                ${item.notes ? `<p class="text-xs text-slate-500 mt-2 leading-relaxed">${escapeHtml(item.notes)}</p>` : ''}
+                            </div>
+
+                            <!-- Aksi -->
+                            <div class="flex sm:flex-col items-center gap-1.5 shrink-0 sm:ml-2">
+                                <button type="button" onclick="openAgendaModal('${escapeHtml(item.id)}')" title="Edit agenda" class="inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 hover:bg-navy-50 hover:border-navy-200 text-slate-600 hover:text-navy-900 transition cursor-pointer">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="deleteAgenda('${escapeHtml(item.id)}')" title="Hapus agenda" class="inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:border-rose-200 text-slate-600 hover:text-rose-600 transition cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Render Kalender Desember 2026
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const firstDay = new Date(2026, 11, 1).getDay(); // 2 = Selasa
+            const startOffset = (firstDay + 6) % 7; // Senin sebagai awal kolom (offset = 1)
+            const totalDays = 31;
+
+            let cellsHtml = '';
+            for (let i = 0; i < startOffset; i++) {
+                cellsHtml += `<div class="h-16 sm:h-20 rounded-xl bg-slate-50/60 border border-dashed border-slate-200/70"></div>`;
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const iso = `2026-12-${String(day).padStart(2, '0')}`;
+                const dayItems = agendas.filter(a => a.date === iso);
+                const hasVvip = dayItems.some(a => a.priority === 'VVIP');
+                const isToday = iso === REF_DATE;
+                const isSelected = iso === selectedCalendarDate;
+
+                cellsHtml += `
+                    <button type="button" onclick="selectCalendarDate('${iso}')" class="h-16 sm:h-20 p-2 rounded-xl border text-left flex flex-col justify-between transition cursor-pointer ${isSelected ? 'bg-navy-900 border-navy-900 text-white shadow-sm' : isToday ? 'bg-sky-50 border-sky-300 text-navy-900 hover:border-sky-400' : 'bg-white border-slate-200 text-slate-700 hover:border-navy-700/40 hover:bg-slate-50'}">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-xs sm:text-sm font-bold ${isToday && !isSelected ? 'text-sky-700' : ''}">${day}</span>
+                            ${dayItems.length > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-gold-500 text-navy-950' : hasVvip ? 'bg-gold-100 text-gold-600' : 'bg-navy-100 text-navy-800'}">${dayItems.length}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1 flex-wrap">
+                            ${dayItems.slice(0, 4).map(it => `<span class="w-2 h-2 rounded-full ${it.priority === 'VVIP' ? 'bg-gold-500' : (isSelected ? 'bg-sky-300' : 'bg-navy-700')}"></span>`).join('')}
+                        </div>
+                    </button>
+                `;
+            }
+
+            grid.innerHTML = cellsHtml;
+            renderCalendarDetail();
+        }
+
+        function selectCalendarDate(isoDate) {
+            selectedCalendarDate = isoDate;
+            renderCalendar();
+        }
+
+        function renderCalendarDetail() {
+            const title = document.getElementById('calendarDetailTitle');
+            const list = document.getElementById('calendarDetailList');
+            title.textContent = `Agenda ${formatDateFull(selectedCalendarDate)}`;
+
+            const items = getSortedAgendas().filter(a => a.date === selectedCalendarDate);
+            if (items.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic py-4">Belum ada agenda terjadwal pada tanggal ini.</p>`;
+                return;
+            }
+
+            list.innerHTML = items.map(it => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div>
+                        <p class="text-xs font-bold text-navy-800">${escapeHtml(it.start)} &ndash; ${escapeHtml(it.end)} WIB &bull; <span class="${it.priority === 'VVIP' ? 'text-gold-600' : 'text-slate-600'}">${escapeHtml(it.priority)}</span></p>
+                        <p class="text-sm font-bold text-navy-900 mt-0.5">${escapeHtml(it.title)}</p>
+                        <p class="text-xs text-slate-500">${escapeHtml(it.location)}</p>
+                    </div>
+                    <span class="self-start sm:self-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${it.status === 'Menunggu' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${escapeHtml(it.status)}</span>
+                </div>
+            `).join('');
+        }
+
+        // Render Preview WhatsApp
+        function renderWhatsAppPreview() {
+            const scope = document.getElementById('waScopeSelect').value;
+            const items = getSortedAgendas().filter(a => scope === 'all' ? a.date.startsWith('2026-12') : a.date === REF_DATE);
+
+            const heading = scope === 'all'
+                ? 'REKAP AGENDA PIMPINAN - DESEMBER 2026'
+                : 'AGENDA HARI INI - SABTU, 19 DESEMBER 2026';
+
+            const lines = [
+                `*JENDELA KESOS — KEMENSOS RI*`,
+                `_${heading}_`,
+                `────────────────────`,
+                ''
+            ];
+
+            if (items.length === 0) {
+                lines.push('Belum ada agenda pada cakupan tanggal yang dipilih.');
+            } else {
+                items.forEach((item, idx) => {
+                    lines.push(`*${idx + 1}. ${item.title}*`);
+                    lines.push(`Tanggal: ${formatDateShort(item.date)}`);
+                    lines.push(`Waktu: ${item.start} - ${item.end} WIB`);
+                    lines.push(`Lokasi: ${item.location}`);
+                    if (item.pic) lines.push(`PIC: ${item.pic}`);
+                    lines.push(`Prioritas: ${item.priority} | Status: ${item.status}`);
+                    lines.push('');
+                });
+            }
+
+            lines.push(`────────────────────`);
+            lines.push(`Total: ${items.length} agenda | Mohon perhatian protokol.`);
+
+            currentWaText = lines.join('\n');
+
+            const htmlSafe = escapeHtml(currentWaText)
+                .replace(/\*([^*]+)\*/g, '<strong class="font-bold">$1</strong>')
+                .replace(/_([^_]+)_/g, '<em class="italic">$1</em>');
+
+            document.getElementById('waBubbleContent').innerHTML = htmlSafe;
+        }
+
+        // Copy WA Text (dengan fallback untuk koneksi HTTP IP lokal)
+        function copyWaText() {
+            if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(currentWaText)
+                    .then(() => showToast('Teks WhatsApp berhasil disalin!'))
+                    .catch(() => fallbackCopyText(currentWaText));
+            } else {
+                fallbackCopyText(currentWaText);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Teks WhatsApp berhasil disalin!');
+            } catch (e) {
+                showToast('Gagal menyalin otomatis. Silakan blok teks manual.', true);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Render Dokumen Resmi A4
+        function renderOfficialDocument() {
+            const items = getSortedAgendas().filter(a => a.date.startsWith('2026-12'));
+            const todayCount = items.filter(a => a.date === REF_DATE).length;
+            const vvipCount = items.filter(a => a.priority === 'VVIP').length;
+            const pendingCount = items.filter(a => a.status === 'Menunggu').length;
+
+            document.getElementById('docSummaryBar').innerHTML = `
+                <div class="border border-slate-300 rounded px-2 py-1.5 bg-slate-50">Total: <strong>${items.length}</strong></div>
+                <div class="border border-slate-300 rounded px-2 py-1.5 bg-sky-50">Hari Ini: <strong>${todayCount}</strong></div>
+                <div class="border border-slate-300 rounded px-2 py-1.5 bg-gold-50">VVIP: <strong>${vvipCount}</strong></div>
+                <div class="border border-slate-300 rounded px-2 py-1.5 bg-amber-50">Menunggu: <strong>${pendingCount}</strong></div>
+            `;
+
+            const tbody = document.getElementById('docTableBody');
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="border border-slate-800 px-3 py-6 text-center text-slate-500 italic">Tidak ada agenda.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items.map((it, idx) => `
+                <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}">
+                    <td class="border border-slate-800 px-2 py-2 text-center align-top">${idx + 1}</td>
+                    <td class="border border-slate-800 px-2 py-2 align-top whitespace-nowrap">${escapeHtml(formatDateShort(it.date))}</td>
+                    <td class="border border-slate-800 px-2 py-2 text-center align-top whitespace-nowrap">${escapeHtml(it.start)}&ndash;${escapeHtml(it.end)}</td>
+                    <td class="border border-slate-800 px-2.5 py-2 align-top">
+                        <p class="font-bold text-slate-900">${escapeHtml(it.title)}</p>
+                        ${it.notes ? `<p class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(it.notes)}</p>` : ''}
+                    </td>
+                    <td class="border border-slate-800 px-2 py-2 align-top">
+                        <p>${escapeHtml(it.location)}</p>
+                        ${it.pic ? `<p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(it.pic)}</p>` : ''}
+                    </td>
+                    <td class="border border-slate-800 px-2 py-2 text-center align-top">
+                        <p class="font-bold ${it.priority === 'VVIP' ? 'text-gold-600' : 'text-slate-700'}">${escapeHtml(it.priority)}</p>
+                        <p class="text-[10px] mt-0.5 ${it.status === 'Menunggu' ? 'text-amber-700' : 'text-emerald-700'}">${escapeHtml(it.status)}</p>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Export PDF via html2pdf.js
+        function exportToPDF() {
+            if (activeTab !== 'dokumen') {
+                switchTab('dokumen');
+            }
+
+            if (typeof html2pdf === 'undefined') {
+                showToast('Library PDF gagal dimuat (cek internet). Membuka dialog cetak...', true);
+                setTimeout(() => window.print(), 300);
+                return;
+            }
+
+            showToast('Menyiapkan file PDF A4...');
+            setTimeout(() => {
+                const element = document.getElementById('pdfPrintArea');
+                const opt = {
+                    margin: [8, 8, 8, 8],
+                    filename: 'JENDELA-KESOS-Agenda-Desember-2026.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().set(opt).from(element).save()
+                    .then(() => showToast('File PDF berhasil diunduh!'))
+                    .catch(() => showToast('Ekspor PDF gagal. Silakan gunakan tombol Cetak.', true));
+            }, 220);
+        }
+
+        // Modal Handlers
+        function openAgendaModal(id = null, presetDate = REF_DATE) {
+            const modal = document.getElementById('agendaModal');
+            const titleEl = document.getElementById('agendaModalTitle');
+
+            if (id) {
+                const item = agendas.find(a => a.id === id);
+                if (!item) return;
+                titleEl.textContent = 'Edit Agenda';
+                document.getElementById('formId').value = item.id;
+                document.getElementById('formTitle').value = item.title;
+                document.getElementById('formDate').value = item.date;
+                document.getElementById('formStart').value = item.start;
+                document.getElementById('formEnd').value = item.end;
+                document.getElementById('formLocation').value = item.location;
+                document.getElementById('formPic').value = item.pic || '';
+                document.getElementById('formPriority').value = item.priority;
+                document.getElementById('formStatus').value = item.status;
+                document.getElementById('formNotes').value = item.notes || '';
+            } else {
+                titleEl.textContent = 'Tambah Agenda Baru';
+                document.getElementById('agendaForm').reset();
+                document.getElementById('formId').value = '';
+                document.getElementById('formDate').value = presetDate || REF_DATE;
+                document.getElementById('formStart').value = '09:00';
+                document.getElementById('formEnd').value = '11:00';
+                document.getElementById('formPriority').value = 'VVIP';
+                document.getElementById('formStatus').value = 'Terkonfirmasi';
+            }
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function saveAgenda(e) {
+            e.preventDefault();
+            const id = document.getElementById('formId').value;
+            const payload = {
+                id: id || `ag-${Date.now()}`,
+                title: document.getElementById('formTitle').value.trim(),
+                date: document.getElementById('formDate').value,
+                start: document.getElementById('formStart').value,
+                end: document.getElementById('formEnd').value,
+                location: document.getElementById('formLocation').value.trim(),
+                pic: document.getElementById('formPic').value.trim(),
+                priority: document.getElementById('formPriority').value,
+                status: document.getElementById('formStatus').value,
+                notes: document.getElementById('formNotes').value.trim()
+            };
+
+            if (id) {
+                const idx = agendas.findIndex(a => a.id === id);
+                if (idx !== -1) agendas[idx] = payload;
+                showToast('Agenda berhasil diperbarui.');
+            } else {
+                agendas.push(payload);
+                showToast('Agenda baru berhasil ditambahkan.');
+            }
+
+            persistAgendas();
+            renderAll();
+            closeModal('agendaModal');
+        }
+
+        function toggleAgendaStatus(id) {
+            const item = agendas.find(a => a.id === id);
+            if (!item) return;
+            item.status = item.status === 'Menunggu' ? 'Terkonfirmasi' : 'Menunggu';
+            persistAgendas();
+            renderAll();
+            showToast(`Status diubah menjadi "${item.status}".`);
+        }
+
+        function deleteAgenda(id) {
+            const item = agendas.find(a => a.id === id);
+            if (!item) return;
+            if (!confirm(`Hapus agenda "${item.title}"?`)) return;
+            agendas = agendas.filter(a => a.id !== id);
+            persistAgendas();
+            renderAll();
+            showToast('Agenda dihapus.');
+        }
+
+        function resetDemoData() {
+            if (!confirm('Kembalikan ke 5 data contoh awal? Perubahan buatanmu akan ditimpa.')) return;
+            agendas = DEFAULT_AGENDAS.map(item => ({ ...item }));
+            persistAgendas();
+            renderAll();
+            showToast('Data contoh dikembalikan (5/3/4/1).');
+        }
+
+        // Import via WA Modal
+        function openWaImportModal() {
+            document.getElementById('waImportModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function fillWaImportSample() {
+            document.getElementById('waImportInput').value =
+`Judul: Rapat Teknis Penyaluran Bantuan Musim Hujan
+Tanggal: 2026-12-22
+Waktu: 09:30 - 11:30
+Lokasi: Ruang Rapat Gedung B Lt. 3
+PIC: Direktorat Jaminan Sosial
+Prioritas: VVIP
+Status: Menunggu`;
+        }
+
+        function processWaImport() {
+            const raw = document.getElementById('waImportInput').value.trim();
+            if (!raw) {
+                showToast('Teks pesan WA masih kosong.', true);
+                return;
+            }
+
+            const blocks = raw.split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
+            let added = 0;
+
+            blocks.forEach((block, i) => {
+                const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+                const item = {
+                    id: `ag-wa-${Date.now()}-${i}`,
+                    title: '',
+                    date: REF_DATE,
+                    start: '09:00',
+                    end: '11:00',
+                    location: 'Menyesuaikan',
+                    pic: 'Import WA',
+                    priority: /vvip/i.test(block) ? 'VVIP' : 'Reguler',
+                    status: /menunggu/i.test(block) ? 'Menunggu' : 'Terkonfirmasi',
+                    notes: 'Diimpor melalui teks WhatsApp'
+                };
+
+                lines.forEach(line => {
+                    const match = line.match(/^([^:]+):\s*(.+)$/);
+                    if (!match) {
+                        if (!item.title) item.title = line.replace(/^\d+\.\s*/, '').trim();
+                        return;
+                    }
+                    const key = match[1].toLowerCase().trim();
+                    const val = match[2].trim();
+
+                    if (key.includes('judul') || key.includes('agenda') || key.includes('acara')) {
+                        item.title = val;
+                    } else if (key.includes('tanggal') || key.includes('tgl')) {
+                        if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+                            item.date = val;
+                        } else {
+                            const dmy = val.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+                            if (dmy) item.date = `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+                        }
+                    } else if (key.includes('waktu') || key.includes('jam')) {
+                        const times = val.match(/\d{1,2}[:.]\d{2}/g);
+                        if (times && times.length >= 1) item.start = times[0].replace('.', ':').padStart(5, '0');
+                        if (times && times.length >= 2) item.end = times[1].replace('.', ':').padStart(5, '0');
+                    } else if (key.includes('lokasi') || key.includes('tempat')) {
+                        item.location = val;
+                    } else if (key.includes('pic') || key.includes('unit')) {
+                        item.pic = val;
+                    } else if (key.includes('prioritas')) {
+                        item.priority = /vvip/i.test(val) ? 'VVIP' : 'Reguler';
+                    } else if (key.includes('status')) {
+                        item.status = /menunggu/i.test(val) ? 'Menunggu' : 'Terkonfirmasi';
+                    } else if (key.includes('catatan') || key.includes('ket')) {
+                        item.notes = val;
+                    }
+                });
+
+                if (item.title) {
+                    agendas.push(item);
+                    added++;
+                }
+            });
+
+            if (added === 0) {
+                showToast('Format belum terbaca. Gunakan tombol "Isi Contoh Format".', true);
+                return;
+            }
+
+            persistAgendas();
+            renderAll();
+            document.getElementById('waImportInput').value = '';
+            closeModal('waImportModal');
+            showToast(`${added} agenda berhasil diimpor dari WA.`);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function handleBackdropClick(event, id) {
+            if (event.target.id === id) closeModal(id);
+        }
+
+        function showToast(message, isWarning = false) {
+            const toast = document.getElementById('toast');
+            const inner = document.getElementById('toastInner');
+            const text = document.getElementById('toastMessage');
+
+            text.textContent = message;
+            inner.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white border ${isWarning ? 'bg-amber-700 border-amber-400/50' : 'bg-navy-900 border-gold-500/40'}`;
+            toast.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function renderAll() {
+            updateStats();
+            renderAgendaList();
+            renderCalendar();
+            renderWhatsAppPreview();
+            renderOfficialDocument();
+            lucide.createIcons();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('agendaModal');
+                closeModal('waImportModal');
+            }
+        });
+
+        // Inisialisasi awal
+        renderAll();
+    </script>
+</body>
+</html>
